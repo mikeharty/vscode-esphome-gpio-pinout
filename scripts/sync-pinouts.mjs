@@ -1903,9 +1903,9 @@ async function buildDataModel(lock, sourceTrees) {
       ...(pinAliasesFromPins(selection.pins) || {}),
     };
     const pinGpios = new Set(selection.pins.map((pin) => pin.gpio).filter((gpio) => gpio != null));
-    const virtualGpios = Object.values(boardAliases)
-      .filter((gpio) => Number.isFinite(gpio) && !pinGpios.has(gpio))
-      .sort((a, b) => a - b);
+    const virtualGpios = [
+      ...new Set(Object.values(boardAliases).filter((gpio) => Number.isFinite(gpio) && !pinGpios.has(gpio))),
+    ].sort((a, b) => a - b);
 
     boardDefs[boardId] = {
       id: boardId,

@@ -72,6 +72,7 @@ Notes:
 - `pinCapabilities` and `pinNotes` map GPIO numbers to descriptive functions and board/SoC facts.
 
 Board and SoC definitions may include `provenance` with an upstream source key, file path, and license. Generated definitions also merge `pinAliases`, `pinLabels`, board notes, and optional `virtualGpios`.
+Multiple aliases may refer to the same GPIO; preserve upstream alias mappings even when names overlap. `pinLabels` selects one display name per GPIO, while `virtualGpios` contains each GPIO at most once.
 
 ## Image and source policy
 

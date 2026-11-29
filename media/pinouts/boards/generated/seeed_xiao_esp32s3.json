@@ -171,7 +171,6 @@
   },
   "virtualGpios": [
     0,
-    21,
     21
   ],
   "provenance": {

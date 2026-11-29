@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## [1.1.1] - 2026-11-29
+
+- Deduplicated generated virtual GPIO lists when multiple board aliases refer to the same pin.
 - Expanded board coverage to 565 targets, including the full ESPHome RP2040/RP2350 catalog, newly supported ESP32 IDs, and board-specific nRF52 pin maps.
 - Added 155 board-specific RP2 definitions, ESP32-S31 support, CircuitPython-derived nRF52 aliases, and additional Wokwi/WipperSnapper board layouts.
 - Enriched SVG, header, and SoC pinouts with ESPHome aliases, ESP32 Pinout Studio capabilities, reset/strapping/power-domain notes, source provenance, and board details.

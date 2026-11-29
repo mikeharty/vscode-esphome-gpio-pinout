@@ -216,6 +216,16 @@ suite("Pinout data integrity", () => {
     }
   });
 
+  test("board virtual GPIOs are unique even when aliases share a GPIO", () => {
+    const index = readJson("index.json");
+    const esp32cam = readJson(index.boards.esp32cam);
+    assert.ok(esp32cam.virtualGpios.includes(25), "ESP32-CAM alias-only GPIO25 missing");
+    for (const [boardId, relPath] of Object.entries(index.boards)) {
+      const virtualGpios = readJson(relPath).virtualGpios || [];
+      assert.strictEqual(new Set(virtualGpios).size, virtualGpios.length, `${boardId} has duplicate virtual GPIOs`);
+    }
+  });
+
   test("svg-board definitions reference existing SVG assets", () => {
     const index = readJson("index.json");
 
